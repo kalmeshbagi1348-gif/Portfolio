@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>MY LOGO</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/education">Education</a>
+        <a href="/projects">Projects</a>
+        <a href="/admin">Admin</a>
+    </div>
+</nav>
+
+<section>
+    <h2>Projects</h2>
+
+    <div class="grid">
+
+    {% for p in projects %}
+        <div class="card">
+            <p>{{p.title}}</p>
+
+            {% if "image" in p.type %}
+                <img src="{{ url_for('uploaded_file', filename=p.file_path) }}">
+            
+            {% elif "video" in p.type %}
+                <video controls width="250">
+                    <source src="{{ url_for('uploaded_file', filename=p.file_path) }}">
+                </video>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    </div>
+</section>
+
+</body>
+</html>

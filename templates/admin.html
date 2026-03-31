@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        form {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #38bdf8;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>ADMIN PANEL</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/education">Education</a>
+        <a href="/projects">Projects</a>
+    </div>
+</nav>
+
+<section class="admin-container">
+
+    <h2>Login</h2>
+
+    <form action="/login" method="POST">
+        <input name="email" placeholder="Email">
+        <input name="password" type="password" placeholder="Password">
+        <button>Login</button>
+    </form>
+
+    <h2>Update Education</h2>
+
+    <form action="/update_education" method="POST">
+        <textarea name="content" placeholder="Enter education details..."></textarea>
+        <button>Save</button>
+    </form>
+
+    <h2>Upload Project</h2>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Project Title">
+        <input type="file" name="file">
+        <button>Upload</button>
+    </form>
+
+</section>
+
+</body>
+</html>
